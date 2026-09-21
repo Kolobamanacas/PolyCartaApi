@@ -6,8 +6,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile("secrets.json", optional: true, reloadOnChange: false);
 
-builder.Services.AddDbContext<AppDbContext>((options) =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSQL")));
+builder.Services.AddDbContext<AppDbContext>(
+    (options) => options
+        .UseNpgsql(builder.Configuration.GetConnectionString("PostgreSQL"))
+        .UseSnakeCaseNamingConvention());
 
 var app = builder.Build();
 

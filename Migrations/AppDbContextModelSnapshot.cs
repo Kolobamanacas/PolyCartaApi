@@ -21,6 +21,45 @@ namespace PolyCartaApi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PolyCartaApi.Modules.Languages.Entities.Language", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("EnglishName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("english_name");
+
+                    b.Property<string>("NativeName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("native_name");
+
+                    b.Property<string>("ThreeLetterIsoCode")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("three_letter_iso_code");
+
+                    b.Property<string>("TwoLetterIsoCode")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("two_letter_iso_code");
+
+                    b.HasKey("Id")
+                        .HasName("pk_languages");
+
+                    b.ToTable("languages", (string)null);
+                });
+
             modelBuilder.Entity("PolyCartaApi.Modules.Words.Entities.Word", b =>
                 {
                     b.Property<long>("Id")
@@ -36,9 +75,10 @@ namespace PolyCartaApi.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("value");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_words");
 
-                    b.ToTable("words");
+                    b.ToTable("words", (string)null);
                 });
 #pragma warning restore 612, 618
         }

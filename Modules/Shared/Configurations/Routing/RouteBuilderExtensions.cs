@@ -22,7 +22,7 @@ internal static class RouteBuilderExtensions
             if (mappingMethods.Length == 0)
             {
                 throw new InvalidOperationException(
-                    $"No endpoint mapping method found on {type.FullName}.");
+                    $"No endpoint method found for {type.FullName}.");
             }
 
             foreach (var method in mappingMethods)
