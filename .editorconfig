@@ -28,6 +28,7 @@ dotnet_diagnostic.CA1812.severity = none
 # Disable StyleCop rules.
 dotnet_diagnostic.SA0001.severity = none
 dotnet_diagnostic.SA0160.severity = none
+dotnet_diagnostic.SA1101.severity = none
 dotnet_diagnostic.SA1133.severity = none
 dotnet_diagnostic.SA1200.severity = none
 dotnet_diagnostic.SA1402.severity = none

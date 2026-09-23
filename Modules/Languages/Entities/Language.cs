@@ -1,13 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using PolyCartaApi.Modules.Shared.Configurations.Database;
+using PolyCartaApi.Modules.Shared.Entities;
 
 namespace PolyCartaApi.Modules.Languages.Entities;
 
 [DataBaseTable("languages")]
-internal sealed class Language
+internal sealed class Language : BaseEntity
 {
-    public long Id { get; set; }
-
     [MaxLength(200)]
     public required string EnglishName { get; set; }
 

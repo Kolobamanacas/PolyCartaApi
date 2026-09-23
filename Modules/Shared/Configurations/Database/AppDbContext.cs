@@ -1,10 +1,25 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
+using PolyCartaApi.Modules.Shared.Entities;
 
 namespace PolyCartaApi.Modules.Shared.Configurations.Database;
 
 internal sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        ApplyAuditInfo();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        ApplyAuditInfo();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         var entityTypes = Assembly.GetExecutingAssembly()
@@ -21,7 +36,35 @@ internal sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbC
                     $"Table name is not specified for the type {type.FullName}.");
             }
 
-            modelBuilder.Entity(type).ToTable(tableName);
+            if (!typeof(BaseEntity).IsAssignableFrom(type))
+            {
+                throw new InvalidOperationException(
+                    $"{type.FullName} is decorated with {nameof(DataBaseTableAttribute)} but does not derive from {nameof(BaseEntity)}.");
+            }
+
+            var entityTypeBuilder = modelBuilder.Entity(type);
+            entityTypeBuilder.ToTable(tableName);
+
+            entityTypeBuilder.Property(nameof(BaseEntity.DateCreated)).HasDefaultValueSql("now()");
+            entityTypeBuilder.Property(nameof(BaseEntity.DateUpdated)).HasDefaultValueSql("now()");
+        }
+    }
+
+    private void ApplyAuditInfo()
+    {
+        var now = DateTime.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+        {
+            if (entry.State == EntityState.Added)
+            {
+                entry.Entity.DateCreated = now;
+                entry.Entity.DateUpdated = now;
+            }
+            else if (entry.State == EntityState.Modified)
+            {
+                entry.Entity.DateUpdated = now;
+            }
         }
     }
 }

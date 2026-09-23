@@ -1,13 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using PolyCartaApi.Modules.Shared.Configurations.Database;
+using PolyCartaApi.Modules.Shared.Entities;
 
 namespace PolyCartaApi.Modules.Words.Entities;
 
 [DataBaseTable("words")]
-internal sealed class Word
+internal sealed class Word : BaseEntity
 {
-    public long Id { get; set; }
-
     [MaxLength(200)]
     public required string Value { get; set; }
 
