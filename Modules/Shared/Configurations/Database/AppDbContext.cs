@@ -1,6 +1,7 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using PolyCartaApi.Modules.Shared.Entities;
+using PolyCartaApi.Modules.Shared.Types;
 
 namespace PolyCartaApi.Modules.Shared.Configurations.Database;
 
@@ -18,6 +19,13 @@ internal sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbC
     {
         ApplyAuditInfo();
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<Email>()
+            .HaveConversion<EmailDbConverter>()
+            .HaveMaxLength(Email.MaxLength);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

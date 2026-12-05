@@ -7,4 +7,5 @@ internal enum ApiResponseCode
 {
     Ok,
     BadRequest,
+    TokenIsInvalid,
 }

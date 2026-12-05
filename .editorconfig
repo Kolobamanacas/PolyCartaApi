@@ -23,7 +23,9 @@ csharp_style_unused_value_expression_statement_preference = none
 dotnet_diagnostic.IDE0270.severity = none
 
 # Disable .Net style rules.
+dotnet_diagnostic.CA1308.severity = none
 dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA2007.severity = none
 
 # Disable StyleCop rules.
 dotnet_diagnostic.SA0001.severity = none

@@ -10,6 +10,15 @@ internal static class ApiResponse
             Data = data,
         });
     }
+
+    public static IResult Fail(ApiResponseCode code, string? message = null)
+    {
+        return Results.BadRequest(new ApiResponsePayload<object?>
+        {
+            Code = code,
+            Message = message,
+        });
+    }
 }
 
 internal sealed class ApiResponsePayload<TResponse>()
