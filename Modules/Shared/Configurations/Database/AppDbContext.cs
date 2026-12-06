@@ -53,6 +53,12 @@ internal sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbC
             var entityTypeBuilder = modelBuilder.Entity(type);
             entityTypeBuilder.ToTable(tableName);
 
+            entityTypeBuilder.Property(nameof(BaseEntity.Id))
+                .HasConversion<long>()
+                .HasSentinel(BaseEntity.UnsavedId)
+                .HasValueGenerator<TemporaryIdGenerator>()
+                .ValueGeneratedOnAdd();
+
             entityTypeBuilder.Property(nameof(BaseEntity.DateCreated)).HasDefaultValueSql("now()");
             entityTypeBuilder.Property(nameof(BaseEntity.DateUpdated)).HasDefaultValueSql("now()");
         }
